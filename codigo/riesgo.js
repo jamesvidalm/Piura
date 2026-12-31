@@ -1,4 +1,4 @@
-// Pestaña "Riesgo extremo": desborde en planta sobre las calles de Piura y Castilla
+// Pestaña "Escenarios de desborde": desborde en planta sobre las calles de Piura y Castilla
 const $=i=>document.getElementById(i),cl=(v,a,b)=>v<a?a:v>b?b:v,nf=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),mix=(a,b,t)=>a+(b-a)*t;
 const NX=1000,NY=1200,WM=8000,HM=9600,CV='#e6eef2';
 let B=null,E={},S=null,LG=[],Q=3000,capa='h',cam={k:.09,x:0,y:0},qAhora=()=>null,pide=0,sel=null,tmr=null,vis=false,act=null,exitos=[];
