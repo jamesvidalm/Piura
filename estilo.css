@@ -22,3 +22,5 @@ main{display:grid;gap:16px}.caja{background:var(--c);border:1px solid var(--l);b
 @media(max-width:1000px){.cifras{grid-template-columns:repeat(2,1fr)}.cifras>div{border-top:1px solid var(--l)}.cifras .gr{grid-column:1/-1;border-top:0}.dos,.ad,.rgrid{grid-template-columns:1fr}.cifras.r{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.lg{display:none}.rmap{height:68vh}.rgrid aside .alto{flex:none;max-height:420px}.cifras.r>div:last-child{grid-column:auto}.pest button{padding:10px 12px;font-size:15px}.cols{grid-template-columns:1fr}.cifras b{font-size:25px}.cifras>div{padding:11px 13px}.mando{position:static}.mapa{height:230px}.seg.chico{overflow-x:auto;max-width:100%}.seg button{padding:8px 11px}.tres{height:520px}.panel3{min-width:0;font-size:13px;padding:8px 10px}.barra{flex-basis:100%}.g{height:290px}.caja{padding:14px 12px}}
 @media(prefers-reduced-motion:reduce){#punto.ok{animation:none}}
+
+@media(min-width:1001px){.cols.c3{grid-template-columns:repeat(3,1fr)}}
