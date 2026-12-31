@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Río Piura en vivo</title><meta name="description" content="Nivel del río Piura en Puente Eguiguren en vivo y simulación hidráulica del tramo Los Ejidos a Bolognesi">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b141a'/><path d='M4 20c4-5 8-5 12 0s8 5 12 0' stroke='%2338bdf8' stroke-width='4' fill='none' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header><div class="marca"><h1>Río Piura en vivo</h1><p>Presa Los Ejidos a Puente Bolognesi, 4.85 km</p></div>
+<div class="estado"><span id="punto"></span><div><b id="est1">Conectando</b><small id="est2">SENAMHI, Puente Eguiguren</small></div><button id="recarga" title="Actualizar ahora" aria-label="Actualizar ahora">↻</button></div></header>
+<section class="cifras" id="cifras">
+ <div class="gr"><small id="k0">Nivel en Puente Eguiguren</small><b id="nivel">–</b><i>msnm</i><em id="tend"></em></div>
+ <div><small>Caudal SENAMHI</small><b id="qs">–</b><i>m³/s</i><em id="alerta"></em></div>
+ <div><small>Caudal según el modelo</small><b id="qm">–</b><i>m³/s</i><em id="dif"></em></div>
+ <div><small>Escenario más cercano</small><b id="esc">–</b><i>m³/s</i><em id="inter"></em></div>
+ <div><small id="k4">Falta para la corona</small><b id="libre">–</b><i>m</i><em id="critico"></em></div></section>
+<nav class="mando"><div class="seg" id="modo" role="group" aria-label="Qué ver"><button data-m="vivo" class="on">Ahora</button><button data-m="dic">Crecida de diciembre</button><button data-m="esc">Escenarios</button></div>
+<div class="barra"><button id="play" aria-label="Reproducir" hidden>▶</button><input type="range" id="rango" aria-label="Mover" hidden><output id="rotulo"></output></div>
+<div class="seg" id="cond" role="group" aria-label="Cauce"><button data-c="TN">Antes</button><button data-c="EJ" class="on">Después</button></div></nav>
+<main>
+<section class="caja"><div class="cab"><h2>El río ahora mismo</h2><div class="seg chico" id="capa" role="group" aria-label="Variable"><button data-l="h" class="on">Profundidad</button><button data-l="v">Velocidad</button><button data-l="t">Turbulencia</button><button data-l="f">Froude</button></div></div>
+<div class="mapa"><canvas id="mapa"></canvas><canvas id="flujo"></canvas><div class="tip" id="tip" hidden></div></div><div class="ley" id="ley"></div>
+<canvas id="perfil" class="perfil"></canvas><div class="ley" id="leyper"></div><p class="nota">El río está enderezado y ensanchado para verlo mejor. Toca un punto para ver su sección.</p></section>
+<section class="caja"><div class="cab"><h2>Puentes en 3D</h2><div class="seg chico" id="vistas"></div></div>
+<div class="tres" id="tres"><div id="etiq"></div><div class="panel3" id="panel3"></div><div class="ctl3"><label><input type="checkbox" id="pico" checked> Marca del pico (30 dic)</label><label>Altura <input type="range" id="ve" min="1" max="5" step=".5" value="2"></label></div></div>
+<p class="nota">Arrastra para girar, rueda para acercar. Los puentes son una representación: tablero a la altura de sus estribos y vigas estimadas con las fotos de la crecida (<a href="https://andina.pe/agencia/noticia-rio-piura-supera-los-2000-m%C2%B3s-y-se-mantiene-umbral-rojo-mas-lluvias-la-cuenca-1105588.aspx" target="_blank" rel="noopener">Andina, 30 dic</a>; <a href="https://piuravirtual.com/puentes-sanchez-cerro-caceres-cerrados-piura-martes-29-diciembre-2026/" target="_blank" rel="noopener">Piura Virtual, 29 dic</a>).</p></section>
+<div class="dos"><section class="caja"><div class="cab"><h2 id="tsec">Sección en Puente Eguiguren</h2><button class="lk" id="volver" hidden>Volver a Eguiguren</button></div><canvas id="seccion" class="g"></canvas><div class="ley" id="leysec"></div></section>
+<section class="caja"><div class="cab"><h2>Curva nivel y caudal, Eguiguren</h2></div><canvas id="curva" class="g"></canvas><div class="ley" id="leycur"></div></section></div>
+<section class="caja"><div class="cab"><h2>Nivel y caudal medidos</h2><div class="seg chico" id="vent"><button data-d="3">3 días</button><button data-d="7">7 días</button><button data-d="99" class="on">Todo</button></div></div><canvas id="serie" class="serie"></canvas><div class="ley" id="leyser"></div></section>
+<section class="caja"><div class="cab"><h2>Antes y después de la descolmatación</h2></div><div class="ad"><div id="adtxt"></div><canvas id="antes" class="g"></canvas></div></section>
+<section class="caja como"><h2>Cómo se obtuvo</h2><div class="cols"><div><h3>Modelo</h3><p>SFINCS 2D, de Deltares, con celdas de 4 m y rugosidad de Manning 0.028. Se corrieron 30 caudales, de 100 a 3000 m³/s, con el cauce de antes y el de después.</p></div><div><h3>Dato en vivo</h3><p>La página pide cada 5 minutos el nivel y el caudal horario al Observatorio del SENAMHI. Con el nivel elige el escenario y lo interpola con el vecino.</p></div><div><h3>Ajuste</h3><p>Se ajustó con 21 pares de nivel (SENAMHI) y caudal (Proyecto Chira Piura, difundido por prensa y COER), del 26 al 31 de diciembre de 2026. Error típico: 0.21 m.</p></div><div><h3>Límites</h3><p>El agua no sale del cauce en el modelo: sobre la corona, el nivel es un máximo. La corona no cuenta muros ni sacos de arena, y el error es de unos 0.2 m. Bajo 800 y sobre 2100 m³/s la curva es menos segura. La turbulencia se estima con la fricción del fondo; el modelo no la calcula.</p></div></div>
+<p class="aviso">Esto no es un aviso oficial. Para evacuar o cruzar puentes, sigue al COER Piura, al SENAMHI y a INDECI.</p></section>
+</main><script src="datos.js"></script><script src="app.js"></script></body></html>
