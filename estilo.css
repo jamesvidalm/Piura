@@ -26,3 +26,6 @@ main{display:grid;gap:16px}.caja{background:var(--c);border:1px solid var(--l);b
 @media(min-width:1001px){.cols.c3{grid-template-columns:repeat(3,1fr)}}
 
 .ad .tx{color:var(--t);font-size:17px;line-height:1.6;margin:0}
+
+#priesgo .mando{flex-wrap:wrap}#priesgo .barra{flex:1 1 420px;min-width:min(420px,100%)}#priesgo .ahora{flex:0 1 auto;max-width:100%}
+@media(min-width:1001px){#priesgo .ahora{max-width:56%}}
