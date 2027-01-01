@@ -24,3 +24,5 @@ main{display:grid;gap:16px}.caja{background:var(--c);border:1px solid var(--l);b
 @media(prefers-reduced-motion:reduce){#punto.ok{animation:none}}
 
 @media(min-width:1001px){.cols.c3{grid-template-columns:repeat(3,1fr)}}
+
+.ad .tx{color:var(--t);font-size:17px;line-height:1.6;margin:0}
