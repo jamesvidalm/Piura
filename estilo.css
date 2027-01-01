@@ -29,3 +29,5 @@ main{display:grid;gap:16px}.caja{background:var(--c);border:1px solid var(--l);b
 
 #priesgo .mando{flex-wrap:wrap}#priesgo .barra{flex:1 1 420px;min-width:min(420px,100%)}#priesgo .ahora{flex:0 1 auto;max-width:100%}
 @media(min-width:1001px){#priesgo .ahora{max-width:56%}}
+
+.et3{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}.et3 div{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;line-height:1;padding:5px 8px;border-radius:6px;background:#0a1116b0;color:#eef4f7}.et3 .l{background:#7f1d3ae6}.et3 .m{background:#fff;color:#0a1116;font-weight:700;z-index:2}.et3 .ciu{background:none;font-size:26px;font-weight:700;letter-spacing:.04em;text-shadow:0 0 5px #0a1116,0 0 12px #0a1116}@media(max-width:620px){.et3 div{font-size:12px;padding:4px 7px}.et3 .ciu{font-size:20px}.ctl3{gap:4px 14px;padding:6px 10px;font-size:12.5px;left:8px;right:8px;bottom:8px}}
